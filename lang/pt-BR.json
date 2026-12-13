@@ -1,0 +1,56 @@
+{
+  "BEAVERS_MOBILE": {
+    "sheet": "Ficha de Personagem Mobile",
+    "device": {
+      "name": "Ficha de personagem neste dispositivo",
+      "hint": "Se este dispositivo abre personagens na ficha mobile: uma coluna, com a largura de um celular, tela cheia em celulares. Armazenado por dispositivo.",
+      "auto": "Ficha mobile em celulares (telas de até 600px de largura)",
+      "always": "Sempre ficha mobile",
+      "never": "Nunca ficha mobile"
+    },
+    "focus": {
+      "name": "Ocultar interface do Foundry",
+      "hint": "Oculta o mapa, as barras laterais e todos os outros elementos da interface: só a ficha mobile permanece na tela. Alterne pelo botão da barra flutuante ou em Game Settings -> Module Settings -> Ocultar interface do Foundry. Armazenado por dispositivo.",
+      "auto": "Em celulares (telas de até 600px de largura)",
+      "always": "Sempre",
+      "never": "Nunca"
+    },
+    "bar": {
+      "label": "Controles móveis",
+      "sheet": "Ficha",
+      "focus": "Mapa",
+      "openSheet": "Abrir a ficha",
+      "closeSheet": "Fechar a ficha",
+      "focusOn": "Ocultar o mapa e a interface do Foundry",
+      "focusOff": "Mostrar o mapa e a interface do Foundry",
+      "changeCharacter": "Trocar personagem",
+      "showControls": "Mostrar os controles"
+    },
+    "quick": {
+      "hpDown": "Reduzir pontos de vida",
+      "hpUp": "Aumentar pontos de vida",
+      "initiative": "Rolar iniciativa",
+      "deathSave": "Rolar salvaguarda contra a morte"
+    },
+    "scroll": {
+      "up": "Voltar ao topo"
+    },
+    "textSize": {
+      "name": "Tamanho do texto da ficha",
+      "hint": "Ajusta o texto da ficha mobile para leitura na mesa. Armazenado por dispositivo.",
+      "small": "Pequeno",
+      "normal": "Normal",
+      "large": "Grande"
+    },
+    "picker": {
+      "title": "Escolher personagem",
+      "empty": "Nenhum personagem encontrado",
+      "noMatches": "Nenhum personagem corresponde à busca",
+      "close": "Fechar",
+      "useAssigned": "Usar o personagem atribuído",
+      "search": "Buscar personagens",
+      "level": "Nv",
+      "npc": "PNG"
+    }
+  }
+}

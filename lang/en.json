@@ -7,6 +7,50 @@
       "auto": "Mobile sheet on phones (screens up to 600px wide)",
       "always": "Always the mobile sheet",
       "never": "Never the mobile sheet"
+    },
+    "focus": {
+      "name": "Hide Foundry UI",
+      "hint": "Hides the map, the sidebars and every other interface element: only the mobile sheet stays on screen. Toggle it from the floating bar button or in Game Settings -> Module Settings -> Hide Foundry UI. Stored per device.",
+      "auto": "On phones (screens up to 600px wide)",
+      "always": "Always",
+      "never": "Never"
+    },
+    "bar": {
+      "label": "Mobile controls",
+      "sheet": "Sheet",
+      "focus": "Map",
+      "openSheet": "Open the sheet",
+      "closeSheet": "Close the sheet",
+      "focusOn": "Hide the map and Foundry UI",
+      "focusOff": "Show the map and Foundry UI",
+      "changeCharacter": "Change character",
+      "showControls": "Show the controls"
+    },
+    "quick": {
+      "hpDown": "Lower hit points",
+      "hpUp": "Raise hit points",
+      "initiative": "Roll initiative",
+      "deathSave": "Roll a death save"
+    },
+    "scroll": {
+      "up": "Back to the top"
+    },
+    "textSize": {
+      "name": "Sheet text size",
+      "hint": "Scales the mobile sheet's text for reading at the table. Stored per device.",
+      "small": "Small",
+      "normal": "Normal",
+      "large": "Large"
+    },
+    "picker": {
+      "title": "Choose a character",
+      "empty": "No characters found",
+      "noMatches": "No characters match the search",
+      "close": "Close",
+      "useAssigned": "Use my assigned character",
+      "search": "Search characters",
+      "level": "Lv",
+      "npc": "NPC"
     }
   }
 }

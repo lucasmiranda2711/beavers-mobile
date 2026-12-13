@@ -1,8 +1,8 @@
 {
-  "title": "{{title}}",
-  "description": "{{description}}",
-  "id": "{{name}}",
-  "version": "{{version}}",
+  "title": "Beaver's Mobile",
+  "description": "The dnd5e character sheet in a mobile edition: one column, as wide as a phone, full screen on phones.",
+  "id": "beavers-mobile",
+  "version": "3.5.1",
   "authors": [
     {
       "name": "angryBeaver",
@@ -14,10 +14,19 @@
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
     }
   ],
-  "esmodules": "{{sources}}",
-  "styles": "{{css}}",
+  "esmodules": [
+    "src/main.js"
+  ],
+  "styles": [
+    "css/mobile-sheet.css"
+  ],
   "url": "https://github.com/AngryBeaver/beavers-mobile",
   "manifest": "https://github.com/AngryBeaver/beavers-mobile/releases/latest/download/module.json",
   "download": "https://github.com/AngryBeaver/beavers-mobile/releases/latest/download/beavers-mobile.zip",

@@ -283,3 +283,559 @@
 .dnd5e2.sheet.actor.character.beavers-mobile .create-child {
   inset: auto 12px 58px auto;
 }
+
+/* ---------------------------------- */
+/*  Pinned tab bar                    */
+/* ---------------------------------- */
+
+/* dnd5e puts nav.tabs after .sheet-body, as the last child of .window-content. Make .window-content a
+ * flex column so the body takes the free height and the tab bar stays pinned under the thumb. */
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-body .main-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+/* The bar: pinned to the bottom, opaque enough to read over the scrolling body, and it slides sideways
+ * when the tabs do not fit a phone width instead of wrapping to a second row. */
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(27, 24, 18, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item {
+  min-width: 44px;
+  scroll-snap-align: center;
+}
+/* A3: the active tab reads as a gold pill with an underline, so the current section is obvious at a glance. */
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item.active {
+  position: relative;
+  color: #d8a73d;
+  background: rgba(216, 167, 61, 0.14);
+  border-radius: 8px;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item.active::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 2px;
+  background: #d8a73d;
+}
+
+/* ---------------------------------- */
+/*  Focus mode: only the mobile sheet */
+/* ---------------------------------- */
+
+/* Hides the map, the sidebars, the dice box and every window that is not the mobile sheet.
+ * The canvas stays rendered (it cannot be disabled safely from a module); it is just invisible. */
+body.beavers-mobile-focus {
+  overflow: hidden;
+}
+body.beavers-mobile-focus #canvas,
+body.beavers-mobile-focus #ui-left,
+body.beavers-mobile-focus #ui-right,
+body.beavers-mobile-focus #sidebar,
+body.beavers-mobile-focus #hud,
+body.beavers-mobile-focus #dice-box-canvas,
+body.beavers-mobile-focus #hotbar,
+body.beavers-mobile-focus .hotbar,
+body.beavers-mobile-focus #quickbar,
+body.beavers-mobile-focus .quickbar {
+  visibility: hidden !important;
+}
+body.beavers-mobile-focus .window:not(.beavers-mobile) {
+  display: none !important;
+}
+
+/* ---------------------------------- */
+/*  Floating mobile bar                */
+/* ---------------------------------- */
+
+/* Phone only: the bar overlays the window's own controls, which are hidden on phones below. */
+@media (max-width: 600px) {
+  .dnd5e2.sheet.actor.character.beavers-mobile .window-controls {
+    display: none !important;
+  }
+  .dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-header {
+    padding-top: calc(46px + env(safe-area-inset-top, 0px));
+  }
+  /* A phone is for the ficha, not for tokens: the hotbar is not needed */
+  #hotbar,
+  .hotbar,
+  #quickbar,
+  .quickbar {
+    visibility: hidden !important;
+  }
+}
+
+/* Desktop keeps the bar hidden; it exists for phones and narrow windows. */
+@media (min-width: 601px) {
+  .beavers-mobile-bar {
+    display: none !important;
+  }
+}
+
+.beavers-mobile-bar {
+  position: fixed;
+  top: calc(6px + env(safe-area-inset-top, 0px));
+  right: 8px;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  pointer-events: none;
+  max-width: calc(100vw - 16px);
+  justify-content: flex-end;
+}
+.beavers-mobile-bar[hidden] {
+  display: none !important;
+}
+.beavers-mobile-bar button {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(216, 167, 61, 0.55);
+  border-radius: 8px;
+  background: rgba(27, 24, 18, 0.88);
+  color: #f3e6c7;
+  font-family: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.beavers-mobile-bar button:active {
+  transform: scale(0.95);
+}
+.beavers-mobile-bar button[aria-pressed="true"] {
+  background: #d8a73d;
+  border-color: #d8a73d;
+  color: #1b1812;
+}
+
+/* Auto-hide: with the sheet open the bar collapses to a small handle so it never covers the ficha. */
+.beavers-mobile-bar.collapsed button[data-action] {
+  display: none;
+}
+.beavers-mobile-bar:not(.collapsed) .beavers-mobile-bar-handle {
+  display: none;
+}
+.beavers-mobile-bar-handle {
+  min-width: 44px;
+  justify-content: center;
+  padding: 0 12px;
+}
+
+.beavers-mobile-bar button[hidden] {
+  display: none !important;
+}
+
+/* ---------------------------------- */
+/*  Phone polish                       */
+/* ---------------------------------- */
+
+/* Touch targets and safe area */
+.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs > .item {
+  height: 44px;
+  margin: 4px 2px;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .create-child {
+  bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Momentum scrolling and hidden scrollbars */
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .main-content {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .main-content::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+
+
+/* ---------------------------------- */
+/*  Character picker                  */
+/*  ---------------------------------- */
+
+/* Full-screen modal: who is playing? The pinned character is remembered per device. */
+.beavers-mobile-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: rgba(10, 8, 6, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.beavers-mobile-picker[hidden] {
+  display: none !important;
+}
+.beavers-mobile-picker-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 100%);
+  max-height: min(85dvh, 720px);
+  border: 1px solid rgba(216, 167, 61, 0.55);
+  border-radius: 14px;
+  background: rgba(27, 24, 18, 0.96);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.beavers-mobile-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(216, 167, 61, 0.25);
+}
+.beavers-mobile-picker-title {
+  color: #f3e6c7;
+  font-size: var(--font-size-20);
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+.beavers-mobile-picker-close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(216, 167, 61, 0.4);
+  border-radius: 8px;
+  background: transparent;
+  color: #f3e6c7;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.beavers-mobile-picker-close:active {
+  transform: scale(0.95);
+}
+.beavers-mobile-picker-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.beavers-mobile-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 10px;
+  border: 1px solid rgba(216, 167, 61, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3e6c7;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.beavers-mobile-picker-item:active {
+  transform: scale(0.98);
+  background: rgba(216, 167, 61, 0.15);
+}
+.beavers-mobile-picker-item img,
+.beavers-mobile-picker-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  flex: none;
+  object-fit: cover;
+}
+.beavers-mobile-picker-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(216, 167, 61, 0.15);
+  color: #d8a73d;
+  font-size: 1.4rem;
+}
+.beavers-mobile-picker-item-name {
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.beavers-mobile-picker-empty {
+  padding: 20px 12px;
+  color: #c9b896;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.beavers-mobile-picker-clear {
+  flex: none;
+  margin: 4px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  min-height: 44px;
+  border: 1px dashed rgba(216, 167, 61, 0.45);
+  border-radius: 10px;
+  background: transparent;
+  color: #d8a73d;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+.beavers-mobile-picker-clear[hidden] {
+  display: none !important;
+}
+.beavers-mobile-picker-clear:active {
+  transform: scale(0.97);
+}
+.beavers-mobile-picker-search {
+  flex: none;
+  margin: 10px 16px 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(216, 167, 61, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3e6c7;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+.beavers-mobile-picker-search::placeholder {
+  color: #c9b896;
+}
+.beavers-mobile-picker-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.beavers-mobile-picker-item-meta {
+  color: #c9b896;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+.beavers-mobile-picker-item-meta[hidden] {
+  display: none !important;
+}
+.beavers-mobile-picker-item-badge {
+  flex: none;
+  align-self: center;
+  padding: 2px 8px;
+  border: 1px solid rgba(216, 167, 61, 0.45);
+  border-radius: 999px;
+  background: rgba(216, 167, 61, 0.15);
+  color: #d8a73d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---------------------------------- */
+/*  Quick actions strip               */
+/* ---------------------------------- */
+
+/* One row at the top of the column, on every tab: hit points down and up, initiative, and the death
+ * save roll while the character is dying. The roll buttons reuse dnd5e's own "roll" action. */
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-mobile-quick {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid rgba(216, 167, 61, 0.35);
+  border-radius: 10px;
+  background: rgba(27, 24, 18, 0.55);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(216, 167, 61, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3e6c7;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-btn:active {
+  transform: scale(0.95);
+  background: rgba(216, 167, 61, 0.2);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-hp-value {
+  min-width: 60px;
+  text-align: center;
+  color: #f3e6c7;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+/* ---------------------------------- */
+/*  Hit point state and flash         */
+/* ---------------------------------- */
+
+/* B1: the HP readout and the card's HP field take the character's state, so a glance says how hurt they
+ * are. The sheet carries data-beavers-hp (healthy / wounded / critical), set by the module on render. */
+.dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="healthy"] .beavers-quick-hp-value,
+.dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="healthy"] [name="system.attributes.hp.value"] {
+  color: #7cc47c;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="wounded"] .beavers-quick-hp-value,
+.dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="wounded"] [name="system.attributes.hp.value"] {
+  color: #e0b34d;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="critical"] .beavers-quick-hp-value,
+.dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="critical"] [name="system.attributes.hp.value"] {
+  color: #e06060;
+}
+
+/* B4: a gold pulse on the HP readout and the card's HP field whenever the value changes, so a hit or a
+ * heal is felt even when the sheet is not looking. Dropped under reduced motion (see the end of the file). */
+@keyframes beavers-hp-flash {
+  0% {
+    background-color: rgba(216, 167, 61, 0.55);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-hp-flash {
+  animation: beavers-hp-flash 0.6s ease-out;
+  border-radius: 6px;
+}
+
+/* ---------------------------------- */
+/*  Back to the top                   */
+/* ---------------------------------- */
+
+/* Appears once the column has been scrolled past the threshold, above the tab bar and left of the
+ * inventory "+" button. */
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-mobile-scroll-top {
+  position: absolute;
+  left: 12px;
+  bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(216, 167, 61, 0.55);
+  border-radius: 50%;
+  background: rgba(27, 24, 18, 0.88);
+  color: #f3e6c7;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-mobile-scroll-top[hidden] {
+  display: none !important;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-mobile-scroll-top:active {
+  transform: scale(0.95);
+}
+
+/* ---------------------------------- */
+/*  Death saves                       */
+/* ---------------------------------- */
+
+/* dnd5e hangs the tray below the card and slides it in and out; on the phone column that overlaps the
+ * content below. Here it is a normal row of the card, always visible, and the sliding tab is dropped. */
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .sidebar .card .death-tray {
+  position: static;
+  grid-column: 1 / -1;
+  width: auto;
+  margin-top: 8px;
+  transform: none;
+  transition: none;
+}
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .sidebar .card .death-tray .death-tab {
+  display: none;
+}
+
+/* ---------------------------------- */
+/*  Text size                         */
+/* ---------------------------------- */
+
+/* dnd5e sizes its text with rem, which a sheet cannot scale on its own; zoom scales the whole sheet
+ * content instead, and the responsive layout absorbs the narrower logical width. */
+body.beavers-mobile-text-small .dnd5e2.sheet.actor.character.beavers-mobile .window-content {
+  zoom: 0.925;
+}
+body.beavers-mobile-text-large .dnd5e2.sheet.actor.character.beavers-mobile .window-content {
+  zoom: 1.15;
+}
+
+/* ---------------------------------- */
+/*  Reduced motion                    */
+/* ---------------------------------- */
+
+/* D1: honour the OS "reduce motion" setting. Every animation and transition the module adds is dropped,
+ * and the module also switches its programmatic scrolls to instant (see prefersReducedMotion in main.js). */
+@media (prefers-reduced-motion: reduce) {
+  .dnd5e2.sheet.actor.character.beavers-mobile,
+  .dnd5e2.sheet.actor.character.beavers-mobile *,
+  .beavers-mobile-bar,
+  .beavers-mobile-bar *,
+  .beavers-mobile-picker,
+  .beavers-mobile-picker * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
