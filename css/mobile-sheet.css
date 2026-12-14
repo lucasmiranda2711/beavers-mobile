@@ -5,6 +5,38 @@
  */
 
 /* ---------------------------------- */
+/*  Tokens: Beaver Sheet               */
+/* ---------------------------------- */
+
+/* One source of truth for color, radius, shadow and touch targets. Defined on the module's own containers
+ * so nothing leaks into other sheets or modules. See docs/style-guide.md. */
+.dnd5e2.sheet.actor.character.beavers-mobile,
+.beavers-mobile-bar,
+.beavers-mobile-picker {
+  --bs-ground: #1b1812;
+  --bs-ground-translucent: rgba(27, 24, 18, 0.94);
+  --bs-surface: rgba(255, 255, 255, 0.05);
+  --bs-surface-hover: rgba(216, 167, 61, 0.15);
+  --bs-accent: #d8a73d;
+  --bs-accent-soft: rgba(216, 167, 61, 0.14);
+  --bs-accent-border: rgba(216, 167, 61, 0.55);
+  --bs-text: #f3e6c7;
+  --bs-text-muted: #c9b896;
+  --bs-hp-healthy: #7cc47c;
+  --bs-hp-wounded: #e0b34d;
+  --bs-hp-critical: #e06060;
+  --bs-backdrop: rgba(10, 8, 6, 0.82);
+  --bs-radius-sm: 8px;
+  --bs-radius-md: 10px;
+  --bs-radius-lg: 14px;
+  --bs-radius-pill: 999px;
+  --bs-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --bs-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --bs-target: 44px;
+  --bs-target-lg: 56px;
+}
+
+/* ---------------------------------- */
 /*  Window                            */
 /* ---------------------------------- */
 
@@ -321,7 +353,7 @@
   scroll-snap-type: x proximity;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  background: rgba(27, 24, 18, 0.94);
+  background: var(--bs-ground-translucent);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -330,15 +362,15 @@
   height: 0;
 }
 .dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item {
-  min-width: 44px;
+  min-width: var(--bs-target);
   scroll-snap-align: center;
 }
 /* A3: the active tab reads as a gold pill with an underline, so the current section is obvious at a glance. */
 .dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item.active {
   position: relative;
-  color: #d8a73d;
-  background: rgba(216, 167, 61, 0.14);
-  border-radius: 8px;
+  color: var(--bs-accent);
+  background: var(--bs-accent-soft);
+  border-radius: var(--bs-radius-sm);
 }
 .dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item.active::after {
   content: "";
@@ -348,7 +380,7 @@
   bottom: 3px;
   height: 3px;
   border-radius: 2px;
-  background: #d8a73d;
+  background: var(--bs-accent);
 }
 
 /* ---------------------------------- */
@@ -425,27 +457,27 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: var(--bs-target);
   padding: 0 14px;
-  border: 1px solid rgba(216, 167, 61, 0.55);
-  border-radius: 8px;
+  border: 1px solid var(--bs-accent-border);
+  border-radius: var(--bs-radius-sm);
   background: rgba(27, 24, 18, 0.88);
-  color: #f3e6c7;
+  color: var(--bs-text);
   font-family: inherit;
   font-size: 0.9rem;
   letter-spacing: 0.5px;
   cursor: pointer;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--bs-shadow-sm);
 }
 .beavers-mobile-bar button:active {
   transform: scale(0.95);
 }
 .beavers-mobile-bar button[aria-pressed="true"] {
-  background: #d8a73d;
-  border-color: #d8a73d;
-  color: #1b1812;
+  background: var(--bs-accent);
+  border-color: var(--bs-accent);
+  color: var(--bs-ground);
 }
 
 /* Auto-hide: with the sheet open the bar collapses to a small handle so it never covers the ficha. */
@@ -456,7 +488,7 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   display: none;
 }
 .beavers-mobile-bar-handle {
-  min-width: 44px;
+  min-width: var(--bs-target);
   justify-content: center;
   padding: 0 12px;
 }
@@ -508,7 +540,7 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   padding: 16px;
   padding-top: calc(16px + env(safe-area-inset-top, 0px));
   padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  background: rgba(10, 8, 6, 0.82);
+  background: var(--bs-backdrop);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -520,10 +552,10 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   flex-direction: column;
   width: min(460px, 100%);
   max-height: min(85dvh, 720px);
-  border: 1px solid rgba(216, 167, 61, 0.55);
-  border-radius: 14px;
+  border: 1px solid var(--bs-accent-border);
+  border-radius: var(--bs-radius-lg);
   background: rgba(27, 24, 18, 0.96);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--bs-shadow-lg);
   overflow: hidden;
 }
 .beavers-mobile-picker-header {
@@ -535,22 +567,22 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   border-bottom: 1px solid rgba(216, 167, 61, 0.25);
 }
 .beavers-mobile-picker-title {
-  color: #f3e6c7;
+  color: var(--bs-text);
   font-size: var(--font-size-20);
   letter-spacing: 1px;
   line-height: 1.2;
 }
 .beavers-mobile-picker-close {
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: var(--bs-target);
+  height: var(--bs-target);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(216, 167, 61, 0.4);
-  border-radius: 8px;
+  border-radius: var(--bs-radius-sm);
   background: transparent;
-  color: #f3e6c7;
+  color: var(--bs-text);
   font-size: 1.1rem;
   cursor: pointer;
 }
@@ -569,12 +601,12 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
+  min-height: var(--bs-target-lg);
   padding: 6px 10px;
   border: 1px solid rgba(216, 167, 61, 0.3);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #f3e6c7;
+  border-radius: var(--bs-radius-md);
+  background: var(--bs-surface);
+  color: var(--bs-text);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -587,7 +619,7 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
 .beavers-mobile-picker-item-icon {
   width: 44px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: var(--bs-radius-sm);
   flex: none;
   object-fit: cover;
 }
@@ -596,7 +628,7 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   align-items: center;
   justify-content: center;
   background: rgba(216, 167, 61, 0.15);
-  color: #d8a73d;
+  color: var(--bs-accent);
   font-size: 1.4rem;
 }
 .beavers-mobile-picker-item-name {
@@ -607,18 +639,18 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
 }
 .beavers-mobile-picker-empty {
   padding: 20px 12px;
-  color: #c9b896;
+  color: var(--bs-text-muted);
   text-align: center;
   font-size: 0.95rem;
 }
 .beavers-mobile-picker-clear {
   flex: none;
   margin: 4px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  min-height: 44px;
+  min-height: var(--bs-target);
   border: 1px dashed rgba(216, 167, 61, 0.45);
-  border-radius: 10px;
+  border-radius: var(--bs-radius-md);
   background: transparent;
-  color: #d8a73d;
+  color: var(--bs-accent);
   font-family: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -632,18 +664,18 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
 .beavers-mobile-picker-search {
   flex: none;
   margin: 10px 16px 0;
-  min-height: 44px;
+  min-height: var(--bs-target);
   padding: 0 12px;
   border: 1px solid rgba(216, 167, 61, 0.4);
-  border-radius: 10px;
+  border-radius: var(--bs-radius-md);
   background: rgba(255, 255, 255, 0.06);
-  color: #f3e6c7;
+  color: var(--bs-text);
   font-family: inherit;
   font-size: 1rem;
   letter-spacing: 0.5px;
 }
 .beavers-mobile-picker-search::placeholder {
-  color: #c9b896;
+  color: var(--bs-text-muted);
 }
 .beavers-mobile-picker-item-text {
   display: flex;
@@ -653,7 +685,7 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   min-width: 0;
 }
 .beavers-mobile-picker-item-meta {
-  color: #c9b896;
+  color: var(--bs-text-muted);
   font-size: 0.8rem;
   letter-spacing: 0.5px;
 }
@@ -665,9 +697,9 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   align-self: center;
   padding: 2px 8px;
   border: 1px solid rgba(216, 167, 61, 0.45);
-  border-radius: 999px;
+  border-radius: var(--bs-radius-pill);
   background: rgba(216, 167, 61, 0.15);
-  color: #d8a73d;
+  color: var(--bs-accent);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -687,7 +719,7 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   gap: 8px;
   padding: 6px 8px;
   border: 1px solid rgba(216, 167, 61, 0.35);
-  border-radius: 10px;
+  border-radius: var(--bs-radius-md);
   background: rgba(27, 24, 18, 0.55);
 }
 .dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-group {
@@ -699,13 +731,13 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--bs-target);
+  min-height: var(--bs-target);
   padding: 0 10px;
   border: 1px solid rgba(216, 167, 61, 0.45);
-  border-radius: 8px;
+  border-radius: var(--bs-radius-sm);
   background: rgba(255, 255, 255, 0.06);
-  color: #f3e6c7;
+  color: var(--bs-text);
   font-size: 1rem;
   cursor: pointer;
   touch-action: manipulation;
@@ -717,7 +749,7 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
 .dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-hp-value {
   min-width: 60px;
   text-align: center;
-  color: #f3e6c7;
+  color: var(--bs-text);
   font-size: 0.95rem;
   letter-spacing: 0.5px;
 }
@@ -730,22 +762,22 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
  * are. The sheet carries data-beavers-hp (healthy / wounded / critical), set by the module on render. */
 .dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="healthy"] .beavers-quick-hp-value,
 .dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="healthy"] [name="system.attributes.hp.value"] {
-  color: #7cc47c;
+  color: var(--bs-hp-healthy);
 }
 .dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="wounded"] .beavers-quick-hp-value,
 .dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="wounded"] [name="system.attributes.hp.value"] {
-  color: #e0b34d;
+  color: var(--bs-hp-wounded);
 }
 .dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="critical"] .beavers-quick-hp-value,
 .dnd5e2.sheet.actor.character.beavers-mobile[data-beavers-hp="critical"] [name="system.attributes.hp.value"] {
-  color: #e06060;
+  color: var(--bs-hp-critical);
 }
 
 /* B4: a gold pulse on the HP readout and the card's HP field whenever the value changes, so a hit or a
  * heal is felt even when the sheet is not looking. Dropped under reduced motion (see the end of the file). */
 @keyframes beavers-hp-flash {
   0% {
-    background-color: rgba(216, 167, 61, 0.55);
+    background-color: var(--bs-accent-border);
   }
   100% {
     background-color: transparent;
@@ -772,13 +804,13 @@ body.beavers-mobile-focus .window:not(.beavers-mobile) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(216, 167, 61, 0.55);
+  border: 1px solid var(--bs-accent-border);
   border-radius: 50%;
   background: rgba(27, 24, 18, 0.88);
-  color: #f3e6c7;
+  color: var(--bs-text);
   font-size: 1.2rem;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--bs-shadow-sm);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -821,6 +853,53 @@ body.beavers-mobile-text-large .dnd5e2.sheet.actor.character.beavers-mobile .win
 }
 
 /* ---------------------------------- */
+/*  Hover and focus                    */
+/* ---------------------------------- */
+
+/* Desktop hover is opt-in so touch devices do not keep a pressed look. */
+@media (hover: hover) {
+  .beavers-mobile-bar button:hover,
+  .dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-btn:hover,
+  .dnd5e2.sheet.actor.character.beavers-mobile .beavers-mobile-scroll-top:hover,
+  .beavers-mobile-picker-close:hover,
+  .beavers-mobile-picker-clear:hover {
+    border-color: var(--bs-accent);
+  }
+  .beavers-mobile-bar button:hover,
+  .beavers-mobile-picker-close:hover,
+  .beavers-mobile-picker-clear:hover {
+    background: var(--bs-surface-hover);
+  }
+  .beavers-mobile-picker-item:hover {
+    border-color: var(--bs-accent);
+    background: var(--bs-surface-hover);
+  }
+  .beavers-mobile-picker-search:hover {
+    border-color: var(--bs-accent);
+  }
+  .dnd5e2.sheet.actor.character.beavers-mobile nav.tabs > .item:hover {
+    background: var(--bs-surface-hover);
+  }
+}
+
+/* Visible keyboard focus on every module control and sheet field. */
+.beavers-mobile-bar button:focus-visible,
+.beavers-mobile-picker-close:focus-visible,
+.beavers-mobile-picker-clear:focus-visible,
+.beavers-mobile-picker-search:focus-visible,
+.beavers-mobile-picker-item:focus-visible,
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-quick-btn:focus-visible,
+.dnd5e2.sheet.actor.character.beavers-mobile .beavers-mobile-scroll-top:focus-visible,
+.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs > .item:focus-visible,
+.dnd5e2.sheet.actor.character.beavers-mobile button:focus-visible,
+.dnd5e2.sheet.actor.character.beavers-mobile input:focus-visible,
+.dnd5e2.sheet.actor.character.beavers-mobile textarea:focus-visible,
+.dnd5e2.sheet.actor.character.beavers-mobile select:focus-visible {
+  outline: 2px solid var(--bs-accent);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------- */
 /*  Reduced motion                    */
 /* ---------------------------------- */
 
@@ -838,4 +917,84 @@ body.beavers-mobile-text-large .dnd5e2.sheet.actor.character.beavers-mobile .win
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---------------------------------- */
+/*  Visual restyle: Beaver Sheet       */
+/* ---------------------------------- */
+
+/* Window: dark parchment with a warm gold glow at the top. */
+.dnd5e2.sheet.actor.character.beavers-mobile .window-content {
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(216, 167, 61, 0.10), transparent 55%),
+    linear-gradient(180deg, #221d15 0%, var(--bs-ground) 45%, #14110c 100%);
+}
+
+/* Header: gold hairline and a soft wash; the name reads as the document title. */
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-header {
+  background: linear-gradient(180deg, rgba(216, 167, 61, 0.10), transparent 75%);
+  border-bottom: 1px solid var(--bs-accent-border);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-header .document-name {
+  color: var(--bs-text);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-header > .right .level-badge {
+  border: 1px solid var(--bs-accent-border);
+  background: var(--bs-accent-soft);
+  color: var(--bs-accent);
+  border-radius: var(--bs-radius-md);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-header > .right > div:last-child button {
+  background: transparent;
+  border: 1px solid rgba(216, 167, 61, 0.4);
+  border-radius: var(--bs-radius-sm);
+  color: var(--bs-text);
+}
+
+/* Cards and sections: translucent surface, gold hairline, soft shadow. */
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .card,
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .sidebar .favorites,
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .tab-body section,
+.dnd5e2.sheet.actor.character.beavers-mobile .sheet-body .tab-body .item {
+  background: var(--bs-surface);
+  border: 1px solid rgba(216, 167, 61, 0.2);
+  border-radius: var(--bs-radius-md);
+  box-shadow: var(--bs-shadow-sm);
+}
+
+/* Fields: dark translucent inputs with a gold focus ring. */
+.dnd5e2.sheet.actor.character.beavers-mobile input,
+.dnd5e2.sheet.actor.character.beavers-mobile textarea,
+.dnd5e2.sheet.actor.character.beavers-mobile select {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(216, 167, 61, 0.25);
+  border-radius: var(--bs-radius-sm);
+  color: var(--bs-text);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile input:focus,
+.dnd5e2.sheet.actor.character.beavers-mobile textarea:focus,
+.dnd5e2.sheet.actor.character.beavers-mobile select:focus {
+  border-color: var(--bs-accent);
+  box-shadow: 0 0 0 1px var(--bs-accent);
+}
+
+/* Ability tiles: dark tiles with a gold hairline. */
+.dnd5e2.sheet.actor.character.beavers-mobile .ability-scores .ability-score {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(216, 167, 61, 0.25);
+  border-radius: var(--bs-radius-sm);
+}
+
+/* Tabs: active tab is a stronger gold pill; inactive tabs stay muted. */
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item {
+  border: 1px solid transparent;
+  color: var(--bs-text-muted);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item.active {
+  border-color: var(--bs-accent-border);
+  color: var(--bs-accent);
+}
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) nav.tabs > .item:not(.active):hover {
+  color: var(--bs-text);
 }

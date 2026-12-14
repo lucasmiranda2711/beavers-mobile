@@ -3,6 +3,10 @@
 ![Foundry System](https://img.shields.io/endpoint?url=https%3A%2F%2Ffoundryshields.com%2Fsystem%3FnameType%3Draw%26showVersion%3D1%26style%3Dflat%26url%3Dhttps%3A%2F%2Fgithub.com%2FAngryBeaver%2Fbeavers-mobile%2Freleases%2Flatest%2Fdownload%2Fmodule.json)
 ![Latest Release Download Count](https://img.shields.io/github/downloads/AngryBeaver/beavers-mobile/total?color=bright-green)
 
+Beaver's Mobile is a **fork of [AngryBeaver/beavers-mobile](https://github.com/AngryBeaver/beavers-mobile)** built 100%
+for tabletop play on a phone. It hides the map and Foundry's interface chrome, and makes character sheets easy to read
+at the table. **This fork is 100% generated with AI.**
+
 The **dnd5e character sheet in a mobile edition**: one column, as wide as a phone.
 
 dnd5e's character sheet needs a window of at least 800px. A phone has 360 to 430. This module adds a second

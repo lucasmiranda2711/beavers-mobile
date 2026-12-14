@@ -398,6 +398,7 @@ function createMobileSheet(Base) {
 
 // src/picker.ts
 var PICKER_ELEMENT_ID = "beavers-mobile-picker";
+var pickerOpener = null;
 
 function getPinnedActorId() {
   try {
@@ -447,8 +448,31 @@ function clearPinnedActor() {
   game.settings.set(MODULE_ID, "selectedActorId", "");
 }
 
+function pickerFocusables(panel) {
+  return Array.from(panel.querySelectorAll(
+    "a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex='-1'])"
+  ));
+}
 function onPickerKeydown(event) {
-  if (event.key === "Escape") closePicker();
+  if (event.key === "Escape") {
+    closePicker();
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const panel = document.getElementById(PICKER_ELEMENT_ID)?.querySelector(".beavers-mobile-picker-panel");
+  if (!panel) return;
+  const focusable = pickerFocusables(panel);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const active = document.activeElement;
+  if (event.shiftKey && (active === first || !panel.contains(active))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 function buildPicker() {
@@ -572,8 +596,11 @@ function openPicker() {
   const search = picker.querySelector(".beavers-mobile-picker-search");
   if (search) search.value = "";
   renderPickerList(picker);
+  pickerOpener = document.activeElement;
   picker.hidden = false;
   document.addEventListener("keydown", onPickerKeydown);
+  const target = picker.querySelector(".beavers-mobile-picker-item") || search;
+  if (target) target.focus();
 }
 
 function closePicker() {
@@ -581,6 +608,8 @@ function closePicker() {
   if (!picker) return;
   picker.hidden = true;
   document.removeEventListener("keydown", onPickerKeydown);
+  if (pickerOpener && pickerOpener.isConnected) pickerOpener.focus();
+  pickerOpener = null;
 }
 
 function openActorSheet(id) {
